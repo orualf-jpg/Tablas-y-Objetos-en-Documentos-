@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de Microsoft Word - 9 Temas en 5 Días</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .school-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .school-info img {
+            width: 80px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .school-name { text-align: left; }
+        .school-name h3 { color: #2c5aa0; font-size: 1.3em; }
+        .school-name p { color: #666; font-size: 0.9em; }
+
+        h1 { color: #2c5aa0; font-size: 2.5em; margin: 20px 0 10px; }
+        .subtitle { color: #666; font-size: 1.2em; }
+
+        /* ===== NAVEGACIÓN ===== */
+        .day-nav {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            padding: 12px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .day-nav a {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-size: 0.85em;
+        }
+
+        .day-nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .day-nav a.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* ===== SECCIÓN DE DÍA ===== */
+        .day-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .day-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: white;
+            border: none;
+            display: block;
+        }
+
+        .day-header .day-theme {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .day-header .day-objective {
+            margin-top: 15px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .day-date {
+            font-size: 1em;
+            margin-top: 8px;
+            opacity: 0.95;
+            font-weight: bold;
+        }
+
+        /* ===== ÁREAS DIFERENCIADAS ===== */
+
+        /* ÁREA DE COPIAR EN CUADERNO - FONDO AMARILLO CLARO */
+        .notebook-area {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 6px solid #ffc107;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .notebook-area::before {
+            content: "📓 COPIAR EN CUADERNO";
+            display: block;
+            background: #ffc107;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ÁREA DE TRABAJAR EN COMPUTADORA - FONDO AZUL CLARO */
+        .computer-area {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 6px solid #2196F3;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .computer-area::before {
+            content: "💻 TRABAJAR EN COMPUTADORA";
+            display: block;
+            background: #2196F3;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ÁREA DE IMAGENES ILUSTRATIVAS - FONDO VERDE CLARO */
+        .image-area {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 6px solid #4CAF50;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .image-area::before {
+            content: "🖼️ IMÁGENES ILUSTRATIVAS";
+            display: block;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ÁREA DE DEFINICIONES - FONDO MORADO CLARO */
+        .definition-area {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 6px solid #9C27B0;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .definition-area::before {
+            content: "📖 DEFINICIONES IMPORTANTES";
+            display: block;
+            background: #9C27B0;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ÁREA DE EJERCICIOS - FONDO NARANJA CLARO */
+        .exercise-area {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 6px solid #FF9800;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .exercise-area::before {
+            content: "🎯 EJERCICIOS PRÁCTICOS";
+            display: block;
+            background: #FF9800;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ÁREA DE CONSEJOS - FONDO ROSADO CLARO */
+        .tip-area {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            border-left: 6px solid #E91E63;
+            border-radius: 0 15px 15px 0;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .tip-area::before {
+            content: "💡 CONSEJOS IMPORTANTES";
+            display: block;
+            background: #E91E63;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        /* ===== TÍTULOS ===== */
+        h2 {
+            color: #2c5aa0;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 { 
+            color: #1a5276; 
+            font-size: 1.4em; 
+            margin: 25px 0 15px; 
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        h4 { 
+            color: #2c5aa0; 
+            font-size: 1.15em; 
+            margin: 20px 0 10px; 
+        }
+
+        .icon { font-size: 1.2em; }
+
+        /* ===== CONTENIDO DENTRO DE ÁREAS ===== */
+        .area-content p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .area-content ol, .area-content ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .area-content li {
+            margin-bottom: 8px;
+        }
+
+        /* ===== IMÁGENES ===== */
+        .illustration-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin: 10px 0;
+            display: block;
+        }
+
+        .img-caption {
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .img-grid-item {
+            text-align: center;
+        }
+
+        .img-grid-item img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        /* ===== TABLAS ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:hover { background: #f8f9fa; }
+
+        /* ===== CHECKLIST ===== */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        .checklist li::before {
+            content: "⬜";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+
+        /* ===== SHORTCUT KEY ===== */
+        .shortcut-key {
+            background: #2c5aa0;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* ===== TAREAS ===== */
+        .homework-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .homework-box h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .teacher-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .day-section { padding: 20px; }
+            .day-header h2 { font-size: 1.5em; }
+            .notebook-area, .computer-area, .image-area, 
+            .definition-area, .exercise-area, .tip-area {
+                padding: 20px;
+            }
+            .day-nav a { padding: 8px 12px; font-size: 0.8em; }
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-info">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlGRYMf0doBtSJA2ePvivB6ncvsCEvAxhMV9ES8FFNR5FvgD1XWCkbhOl3atJHGDuXAVGXNKIZmnQPUVV1Q5MB2G93qQjAvEFwPluRvy44S1_gqNfWi_gVjg-YN2yN_VXaI_AT8ld-lpapr8a4qMd1tbH63mZbWBJSs1bVIvOIdjhb/s220/logo.jpg" 
+                     alt="Logo Escuela Nacional de Ciencias Comerciales Sololá">
+                <div class="school-name">
+                    <h3>Escuela Nacional de Ciencias Comerciales Sololá</h3>
+                    <p>Formando líderes para el desarrollo de Guatemala</p>
+                </div>
+            </div>
+            <div style="font-size: 4em;">📝</div>
+            <h1>Guía Completa de Microsoft Word</h1>
+            <p class="subtitle">9 Contenidos Fundamentales: Tablas, Objetos, Estilos y Referencias</p>
+            <p style="margin-top: 15px; color: #888;">Material organizado por días para mejor aprendizaje</p>
+            <p style="margin-top: 10px; color: #2c5aa0; font-weight: bold; font-size: 1.1em;">📅 Semana del 18 al 22 de Mayo de 2026</p>
+        </header>
+
+        <!-- NAVEGACIÓN POR DÍAS -->
+        <div class="day-nav">
+            <a href="#lunes18">📘 Lunes 18/05</a>
+            <a href="#martes19">📗 Martes 19/05</a>
+            <a href="#miercoles20">📙 Miércoles 20/05</a>
+            <a href="#jueves21">📕 Jueves 21/05</a>
+            <a href="#viernes22">📓 Viernes 22/05</a>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- DÍA 1: LUNES 18/05 - TEMAS 1 Y 2 -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <section class="day-section" id="lunes18">
+            <div class="day-header">
+                <h2>📘 Día 1 - Lunes 18/05/2026</h2>
+                <div class="day-theme">Tema 1: Tablas y Objetos en Documentos | Tema 2: Creación e Inserción de Tablas</div>
+                <div class="day-objective">
+                    <strong>Objetivos del día:</strong> Comprender qué son las tablas y los diferentes tipos de objetos en Word. Dominar los 5 métodos de creación de tablas.
+                </div>
+                <div class="day-date">Semana del 18 al 22 de Mayo de 2026</div>
+            </div>
+
+            <h2><span class="icon">📊</span> TEMA 1: Tablas y Objetos en Documentos</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 ¿Qué son las tablas en Word?</h3>
+                    <p>Las <strong>tablas</strong> son estructuras formadas por <strong>filas</strong> (horizontales) y <strong>columnas</strong> (verticales) que se cruzan formando <strong>celdas</strong>. Cada celda puede contener texto, números, imágenes u otros objetos.</p>
+                    <p><strong>Partes de una tabla:</strong></p>
+                    <ul>
+                        <li><strong>Filas:</strong> Líneas horizontales de información</li>
+                        <li><strong>Columnas:</strong> Líneas verticales de información</li>
+                        <li><strong>Celdas:</strong> Cada cuadrito donde se cruza una fila con una columna</li>
+                        <li><strong>Encabezado:</strong> La primera fila que describe el contenido de cada columna</li>
+                    </ul>
+                    <p><strong>¿Para qué sirven las tablas?</strong></p>
+                    <ul>
+                        <li>Organizar datos de forma ordenada y fácil de leer</li>
+                        <li>Comparar información entre diferentes categorías</li>
+                        <li>Crear horarios, presupuestos, listas de precios</li>
+                        <li>Presentar calificaciones, inventarios, estadísticas</li>
+                    </ul>
+                    <p><strong>Tipos de objetos en Word:</strong></p>
+                    <ul>
+                        <li><strong>Tablas</strong> - Estructuras de filas y columnas para datos organizados</li>
+                        <li><strong>Imágenes</strong> - Fotografías, ilustraciones, capturas de pantalla</li>
+                        <li><strong>Formas</strong> - Figuras geométricas, flechas, diagramas de flujo</li>
+                        <li><strong>Gráficos</strong> - Representaciones visuales de datos numéricos</li>
+                        <li><strong>SmartArt</strong> - Diagramas inteligentes para procesos y jerarquías</li>
+                        <li><strong>Textos en cuadros</strong> - Cuadros de texto independientes</li>
+                        <li><strong>Ecuaciones</strong> - Fórmulas matemáticas complejas</li>
+                        <li><strong>Símbolos</strong> - Caracteres especiales no disponibles en el teclado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 1</h3>
+                    <p><strong>Definición de Tabla:</strong> Estructura de filas y columnas que permite organizar información de forma ordenada y visual.</p>
+                    <p><strong>Partes de una tabla:</strong> Filas (horizontales), Columnas (verticales), Celdas (intersección), Encabezado (primera fila descriptiva).</p>
+                    <p><strong>Tipos de objetos en Word:</strong></p>
+                    <ol>
+                        <li><strong>Tablas</strong> - Para datos organizados en filas y columnas</li>
+                        <li><strong>Imágenes</strong> - Fotografías, ilustraciones, capturas de pantalla</li>
+                        <li><strong>Formas</strong> - Figuras geométricas, flechas, diagramas de flujo</li>
+                        <li><strong>Gráficos</strong> - Representaciones visuales de datos numéricos</li>
+                        <li><strong>SmartArt</strong> - Diagramas inteligentes para procesos y jerarquías</li>
+                        <li><strong>Textos en cuadros</strong> - Cuadros de texto independientes</li>
+                        <li><strong>Ecuaciones</strong> - Fórmulas matemáticas complejas</li>
+                        <li><strong>Símbolos</strong> - Caracteres especiales no disponibles en el teclado</li>
+                    </ol>
+                    <p><strong>¿Cuándo usar cada objeto?</strong></p>
+                    <ul>
+                        <li><strong>Tablas:</strong> Cuando la información tiene categorías claras (Producto, Precio, Cantidad)</li>
+                        <li><strong>SmartArt:</strong> Cuando la información es secuencial o jerárquica</li>
+                        <li><strong>Gráficos:</strong> Cuando la información es numérica y comparativa</li>
+                        <li><strong>Imágenes:</strong> Cuando necesitas ilustrar conceptos visuales</li>
+                        <li><strong>Formas:</strong> Cuando necesitas crear diagramas personalizados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 1</h3>
+                    <p><strong>Ejercicio de identificación:</strong></p>
+                    <ol>
+                        <li>Abre Microsoft Word y crea un documento nuevo</li>
+                        <li>En la pestaña <strong>INSERTAR</strong>, localiza cada tipo de objeto mencionado</li>
+                        <li>Prueba insertar una tabla pequeña (3x3) usando la cuadrícula rápida</li>
+                        <li>Explora las opciones de INSERTAR → Formas y observa las categorías disponibles</li>
+                        <li>Busca INSERTAR → SmartArt y revisa las categorías de diagramas</li>
+                        <li>Intenta insertar una imagen desde "Imágenes de archivo"</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 1</h3>
+                    <p>Visualización de los diferentes tipos de objetos disponibles en Word:</p>
+                    <div class="img-grid">
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">📊</p>
+                            <p class="img-caption">Tablas</p>
+                        </div>
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">🖼️</p>
+                            <p class="img-caption">Imágenes</p>
+                        </div>
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">🔷</p>
+                            <p class="img-caption">Formas</p>
+                        </div>
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">📈</p>
+                            <p class="img-caption">Gráficos</p>
+                        </div>
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">🧩</p>
+                            <p class="img-caption">SmartArt</p>
+                        </div>
+                        <div class="img-grid-item">
+                            <p style="font-size: 3em; text-align: center;">📝</p>
+                            <p class="img-caption">Textos en cuadros</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 1</h3>
+                    <p><strong>No sobrecargues tu documento con demasiados objetos.</strong> Cada objeto debe tener un propósito claro de comunicación. Un documento limpio y bien organizado transmite más profesionalismo que uno lleno de elementos decorativos innecesarios.</p>
+                    <p>Antes de insertar cualquier objeto, pregúntate: <em>"¿Esta tabla/imagen/diagrama ayuda a entender mejor la información?"</em> Si la respuesta es no, reconsidera su inclusión.</p>
+                </div>
+            </div>
+
+            <h2><span class="icon">📊</span> TEMA 2: Creación e Inserción de Tablas</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Métodos para crear tablas en Word</h3>
+                    <p>Word ofrece <strong>5 métodos diferentes</strong> para crear tablas, cada uno con ventajas específicas según la situación:</p>
+                    <ol>
+                        <li><strong>Cuadrícula rápida:</strong> El método más rápido para tablas pequeñas</li>
+                        <li><strong>Cuadro de diálogo:</strong> Control total sobre dimensiones exactas</li>
+                        <li><strong>Dibujar tabla:</strong> Control artístico para celdas irregulares</li>
+                        <li><strong>Tabla de Excel:</strong> Permite usar fórmulas y cálculos</li>
+                        <li><strong>Tablas rápidas:</strong> Plantillas predefinidas con diseño profesional</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 2</h3>
+
+                    <h4>Método 1: Cuadrícula rápida</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → TABLA</li>
+                        <li>Pasa el mouse sobre la cuadrícula</li>
+                        <li>Selecciona filas y columnas deseadas</li>
+                        <li>Haz clic para insertar</li>
+                    </ol>
+                    <p><em>Ventaja: Más rápido. Ideal: Tablas pequeñas (hasta 8x8)</em></p>
+
+                    <h4>Método 2: Cuadro de diálogo</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → TABLA → Insertar tabla...</li>
+                        <li>Escribe número exacto de COLUMNAS</li>
+                        <li>Escribe número exacto de FILAS</li>
+                        <li>Elige comportamiento del ancho: Fijo, Ajustar a contenido, o Ajustar a ventana</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+                    <p><em>Ventaja: Control total. Ideal: Tablas grandes o con requisitos exactos</em></p>
+
+                    <h4>Método 3: Dibujar tabla</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → TABLA → Dibujar tabla</li>
+                        <li>El cursor cambia a lápiz</li>
+                        <li>Dibuja el contorno exterior</li>
+                        <li>Dibuja líneas horizontales (filas) y verticales (columnas)</li>
+                        <li>Presiona ESC para salir</li>
+                    </ol>
+                    <p><em>Ventaja: Control artístico total. Ideal: Celdas de tamaños irregulares</em></p>
+
+                    <h4>Método 4: Insertar tabla de Excel</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → TABLA → Hoja de cálculo de Excel</li>
+                        <li>Se inserta un objeto Excel editable</li>
+                        <li>Usa fórmulas de Excel (SUMA, PROMEDIO, etc.)</li>
+                        <li>Haz clic fuera para volver a Word</li>
+                        <li>Doble clic para editar nuevamente</li>
+                    </ol>
+                    <p><em>Ventaja: Cálculos automáticos. Ideal: Tablas con datos que requieren cálculos</em></p>
+
+                    <h4>Método 5: Tablas rápidas (plantillas)</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → TABLA → Tablas rápidas</li>
+                        <li>Explora categorías: Calendarios, Listas, Subtotales, Doble entrada</li>
+                        <li>Selecciona la plantilla deseada</li>
+                        <li>Modifica el contenido según tus datos</li>
+                    </ol>
+                    <p><em>Ventaja: Diseño profesional listo. Ideal: Documentos formales</em></p>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 2</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla de <strong>5x4</strong> usando la <strong>cuadrícula rápida</strong></li>
+                        <li>Crea una tabla de <strong>10x6</strong> usando el <strong>cuadro de diálogo</strong> con "Ajustar a ventana"</li>
+                        <li>Dibuja una tabla irregular de <strong>3x3</strong> usando el <strong>método de dibujo</strong></li>
+                        <li>Inserta una <strong>tabla de Excel</strong> y usa la fórmula =SUMA() en una celda</li>
+                        <li>Explora las <strong>tablas rápidas</strong> e inserta una de calendario</li>
+                        <li>Compara los resultados y decide cuál método prefieres para cada situación</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 2</h3>
+                    <p>Cuadrícula rápida para insertar tablas:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/5_Insertar_una_tabla_en_Word_para_Mac.png" alt="Cuadrícula para insertar tabla">
+                    <p class="img-caption">Pasa el mouse sobre la cuadrícula para seleccionar filas y columnas</p>
+
+                    <p style="margin-top: 20px;">Opción de dibujar tabla:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/7_Insertar_una_tabla_Soporte_t_cnico.png" alt="Insertar tabla con dibujo">
+                    <p class="img-caption">Selecciona "Dibujar tabla" para crear tablas personalizadas</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 2</h3>
+                    <p><strong>Elige el método adecuado:</strong> Para tablas pequeñas y rápidas, usa la cuadrícula. Para tablas grandes y precisas, usa el cuadro de diálogo. Para tablas con cálculos, usa Excel. Para diseños creativos, usa dibujar tabla. Para documentos formales, usa tablas rápidas.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRÁCTICOS - Día 1</h3>
+                    <ul class="checklist">
+                        <li>Identifica qué tipo de objeto usarías para: organigrama escolar, calificaciones, evolución de notas, pasos para crear documento, foto de evento escolar</li>
+                        <li>Crea una tabla usando cada uno de los 5 métodos</li>
+                        <li>Compara la velocidad y precisión de cada método</li>
+                        <li>Decide cuál método es mejor para: tabla pequeña, tabla grande, tabla con cálculos, tabla con diseño profesional</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- DÍA 2: MARTES 19/05 - TEMAS 3 Y 4 -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <section class="day-section" id="martes19">
+            <div class="day-header">
+                <h2>📗 Día 2 - Martes 19/05/2026</h2>
+                <div class="day-theme">Tema 3: Modificación de Filas y Columnas | Tema 4: Estilos y Bordes en Tablas</div>
+                <div class="day-objective">
+                    <strong>Objetivos del día:</strong> Dominar la inserción, eliminación, ajuste de tamaño, combinación y división de celdas. Aplicar estilos predefinidos y personalizados con bordes y sombreado.
+                </div>
+                <div class="day-date">Semana del 18 al 22 de Mayo de 2026</div>
+            </div>
+
+            <h2><span class="icon">📐</span> TEMA 3: Modificación de Filas y Columnas</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 ¿Qué podemos modificar en una tabla?</h3>
+                    <p>Una vez creada una tabla, Word permite realizar múltiples modificaciones para adaptarla a nuestras necesidades:</p>
+                    <ul>
+                        <li><strong>Insertar</strong> filas o columnas nuevas</li>
+                        <li><strong>Eliminar</strong> filas, columnas o la tabla completa</li>
+                        <li><strong>Ajustar</strong> el tamaño de filas y columnas</li>
+                        <li><strong>Combinar</strong> celdas para crear celdas más grandes</li>
+                        <li><strong>Dividir</strong> celdas en subceldas más pequeñas</li>
+                        <li><strong>Dividir</strong> una tabla en dos tablas separadas</li>
+                    </ul>
+                    <p>Cuando haces clic dentro de una tabla, aparecen automáticamente las pestañas <strong>DISEÑO DE TABLA</strong> y <strong>DISTRIBUCIÓN</strong> en la cinta de opciones.</p>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 3</h3>
+
+                    <h4>Insertar filas o columnas</h4>
+                    <p><strong>Método principal (pestaña Diseño de Tabla):</strong></p>
+                    <ol>
+                        <li>Haz clic dentro de una celda de la tabla</li>
+                        <li>Aparece la pestaña DISEÑO DE TABLA</li>
+                        <li>En el grupo "Filas y columnas":
+                            <ul>
+                                <li><strong>Insertar arriba:</strong> Añade fila encima</li>
+                                <li><strong>Insertar abajo:</strong> Añade fila debajo</li>
+                                <li><strong>Insertar a la izquierda:</strong> Añade columna antes</li>
+                                <li><strong>Insertar a la derecha:</strong> Añade columna después</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p><strong>Método alternativo (clic derecho):</strong></p>
+                    <ol>
+                        <li>Haz clic derecho sobre la celda</li>
+                        <li>Selecciona INSERTAR en el menú</li>
+                        <li>Elige: Insertar filas arriba/abajo o Insertar columnas izquierda/derecha</li>
+                    </ol>
+
+                    <h4>Eliminar filas, columnas o tabla</h4>
+                    <ol>
+                        <li>Para seleccionar una fila completa: haz clic en el borde izquierdo</li>
+                        <li>Para seleccionar una columna completa: haz clic en el borde superior</li>
+                        <li>Ve a DISEÑO DE TABLA → Eliminar</li>
+                        <li>Elige: Eliminar celdas, columnas, filas o tabla completa</li>
+                    </ol>
+
+                    <h4>Ajustar tamaño de filas y columnas</h4>
+                    <ul>
+                        <li><strong>Método manual:</strong> Coloca cursor en borde de celda hasta que cambie a flecha doble, luego arrastra</li>
+                        <li><strong>Método preciso:</strong> DISEÑO DE TABLA → grupo "Tamaño de celda" → introduce valores exactos</li>
+                        <li><strong>Distribuir filas:</strong> Selecciona filas → "Distribuir filas" (iguala alturas)</li>
+                        <li><strong>Distribuir columnas:</strong> Selecciona columnas → "Distribuir columnas" (iguala anchos)</li>
+                    </ul>
+
+                    <h4>Autoajustar tabla</h4>
+                    <p>Clic derecho en tabla → Autoajustar:</p>
+                    <ul>
+                        <li><strong>Ajustar a contenido:</strong> Columnas se adaptan al texto</li>
+                        <li><strong>Ajustar a ventana:</strong> Tabla ocupa todo el ancho de página</li>
+                        <li><strong>Ancho fijo:</strong> Mantiene ancho definido sin importar texto</li>
+                    </ul>
+
+                    <h4>Combinar celdas</h4>
+                    <ol>
+                        <li>Selecciona celdas adyacentes arrastrando o con Shift + clic</li>
+                        <li>DISEÑO DE TABLA → Combinar celdas (o clic derecho)</li>
+                        <li>Las celdas se fusionan en una sola</li>
+                    </ol>
+                    <p><em>Uso principal: Crear encabezados que abarquen varias columnas</em></p>
+
+                    <h4>Dividir celdas</h4>
+                    <ol>
+                        <li>Haz clic en la celda a dividir</li>
+                        <li>DISEÑO DE TABLA → Dividir celdas</li>
+                        <li>Indica cuántas COLUMNAS y FILAS deseas</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Dividir tabla en dos</h4>
+                    <ol>
+                        <li>Coloca cursor en la fila donde deseas separar</li>
+                        <li>DISEÑO DE TABLA → Dividir tabla</li>
+                        <li>La tabla se separa en dos independientes</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 3</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla de <strong>4x4</strong> e <strong>inserta 2 filas nuevas</strong> en medio</li>
+                        <li><strong>Elimina una columna</strong> usando el método de clic derecho</li>
+                        <li><strong>Combina las celdas de la primera fila</strong> para crear un título general</li>
+                        <li><strong>Divide una celda</strong> en 2 columnas y 2 filas</li>
+                        <li><strong>Distribuye las columnas</strong> para que tengan el mismo ancho exacto</li>
+                        <li><strong>Divide la tabla en dos</strong> en la fila 3</li>
+                        <li>Prueba el <strong>autoajuste</strong> con las tres opciones y observa las diferencias</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 3</h3>
+                    <p><strong>Seleccionar toda una fila o columna:</strong> En lugar de arrastrar para seleccionar todas las celdas, haz clic en el <strong>borde izquierdo</strong> de la fila (cursor cambia a flecha negra) o en el <strong>borde superior</strong> de la columna. Es mucho más rápido y preciso.</p>
+                    <p><strong>Atajo rápido:</strong> Para insertar una fila al final de la tabla, coloca el cursor en la última celda y presiona la tecla <strong>TAB</strong>. Word creará automáticamente una nueva fila.</p>
+                </div>
+            </div>
+
+            <h2><span class="icon">🎨</span> TEMA 4: Aplicación de Estilos y Bordes en Tablas</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Estilos y formato visual de tablas</h3>
+                    <p>Word incluye una <strong>galería de estilos predefinidos</strong> que aplican combinaciones de colores, bordes y sombreado de forma instantánea. También puedes crear tus propios estilos personalizados.</p>
+                    <p><strong>Elementos que puedes personalizar:</strong></p>
+                    <ul>
+                        <li><strong>Estilos predefinidos:</strong> Diseños profesionales listos para usar</li>
+                        <li><strong>Bordes:</strong> Estilo de línea, color, grosor, posición (exterior, interior, personalizado)</li>
+                        <li><strong>Sombreado:</strong> Color de fondo de celdas individuales o grupos</li>
+                        <li><strong>Encabezado repetitivo:</strong> Para tablas que ocupan varias páginas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 4</h3>
+
+                    <h4>Aplicar estilos predefinidos</h4>
+                    <ol>
+                        <li>Haz clic dentro de la tabla</li>
+                        <li>Aparecen DISEÑO DE TABLA y DISTRIBUCIÓN</li>
+                        <li>En DISEÑO DE TABLA, observa la galería "Estilos de tabla"</li>
+                        <li>Pasa el mouse para ver vista previa</li>
+                        <li>Haz clic en el estilo deseado</li>
+                        <li>Usa "Más" para ver todos los estilos disponibles</li>
+                    </ol>
+
+                    <h4>Crear estilo de tabla personalizado</h4>
+                    <ol>
+                        <li>Aplica un estilo base similar a lo que necesitas</li>
+                        <li>DISEÑO DE TABLA → Estilos de tabla → Más → "Nuevo estilo de tabla..."</li>
+                        <li>Asigna un NOMBRE descriptivo</li>
+                        <li>En "Elemento de formato" selecciona qué parte modificar:
+                            <ul>
+                                <li>Tabla completa, Primera fila, Última fila, Filas con bandas</li>
+                                <li>Primera columna, Última columna, Celdas con bandas</li>
+                            </ul>
+                        </li>
+                        <li>Configura fuente, tamaño, color, negrita, cursiva, alineación</li>
+                        <li>Configura bordes y sombreado para cada elemento</li>
+                        <li>Haz clic en ACEPTAR para guardar</li>
+                    </ol>
+
+                    <h4>Aplicar bordes personalizados</h4>
+                    <ol>
+                        <li>Selecciona la tabla o celdas específicas</li>
+                        <li>DISEÑO DE TABLA → Bordes → Bordes y sombreado...</li>
+                        <li>En pestaña BORDES:
+                            <ul>
+                                <li><strong>ESTILO:</strong> Tipo de línea (sólida, punteada, doble, ondulada)</li>
+                                <li><strong>COLOR:</strong> De la paleta de colores</li>
+                                <li><strong>ANCHO:</strong> Grosor (1/4 pt, 1/2 pt, 1 pt, 3 pt)</li>
+                            </ul>
+                        </li>
+                        <li>En "Configuración":
+                            <ul>
+                                <li><strong>CUADRO:</strong> Borde exterior únicamente</li>
+                                <li><strong>TODOS:</strong> Borde en todas las celdas</li>
+                                <li><strong>REJILLA:</strong> Borde exterior e interior</li>
+                                <li><strong>PERSONALIZADO:</strong> Selecciona manualmente qué bordes</li>
+                            </ul>
+                        </li>
+                        <li>Para Personalizado: haz clic en los lados del diagrama</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Aplicar sombreado (color de fondo)</h4>
+                    <ol>
+                        <li>Selecciona las celdas a colorear</li>
+                        <li>DISEÑO DE TABLA → Sombreado (icono de bote de pintura)</li>
+                        <li>Elige color de la paleta</li>
+                        <li>Para más opciones: "Más colores..."
+                            <ul>
+                                <li>Paleta estándar</li>
+                                <li>Colores personalizados con valores RGB</li>
+                                <li>Pestaña "Personalizado" para matiz, saturación, luminosidad</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h4>Configurar encabezado repetitivo</h4>
+                    <ol>
+                        <li>Selecciona la primera fila (encabezados)</li>
+                        <li>DISEÑO DE TABLA → Repetir filas de encabezado</li>
+                        <li>La fila se repetirá automáticamente en cada página</li>
+                        <li>Para desactivar: selecciona la fila y haz clic nuevamente</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 4</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla y aplica <strong>5 estilos predefinidos diferentes</strong>, observando los cambios</li>
+                        <li>Crea un <strong>estilo de tabla personalizado</strong> con tu nombre y colores favoritos</li>
+                        <li>Aplica <strong>bordes personalizados</strong>: exterior grueso (3 pt azul) e interior fino (1/2 pt gris)</li>
+                        <li>Aplica <strong>sombreado</strong> a la primera fila en azul oscuro con texto blanco</li>
+                        <li>Crea una tabla de <strong>20 filas</strong> y configura el encabezado para que se repita en cada página</li>
+                        <li>Experimenta con <strong>filas con bandas</strong> (colores alternos) para mejorar legibilidad</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 4</h3>
+                    <p>Cuadro de diálogo de Bordes y Sombreado:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/9_Bordes_y_sombreado_en_Word_Teformas.png" alt="Bordes y sombreado en Word">
+                    <p class="img-caption">Configura estilo, color y ancho de los bordes de tu tabla</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 4</h3>
+                    <p><strong>Para tablas elegantes:</strong> Usa bordes exteriores gruesos y bordes interiores finos o invisibles. Esto crea un efecto visual profesional sin saturar el documento.</p>
+                    <p><strong>Colores de fondo:</strong> Usa colores suaves (pastel) para fondos de celdas con texto. Los colores muy intensos dificultan la lectura. Asegúrate de que haya suficiente contraste entre el color de fondo y el color del texto.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRÁCTICOS - Día 2</h3>
+                    <ul class="checklist">
+                        <li>Crea un horario escolar usando una tabla con estilo profesional</li>
+                        <li>Combina celdas para crear encabezados que abarquen varias columnas</li>
+                        <li>Aplica bordes exteriores gruesos e interiores finos</li>
+                        <li>Usa sombreado para resaltar los encabezados</li>
+                        <li>Crea una tabla de precios con tu estilo personalizado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- DÍA 3: MIÉRCOLES 20/05 - TEMAS 5 Y 6 -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <section class="day-section" id="miercoles20">
+            <div class="day-header">
+                <h2>📙 Día 3 - Miércoles 20/05/2026</h2>
+                <div class="day-theme">Tema 5: Inserción de Imágenes | Tema 6: Inserción de Formas y Agrupación</div>
+                <div class="day-objective">
+                    <strong>Objetivos del día:</strong> Insertar, ajustar, recortar y aplicar efectos a imágenes. Insertar y modificar formas, y aprender a agrupar objetos.
+                </div>
+                <div class="day-date">Semana del 18 al 22 de Mayo de 2026</div>
+            </div>
+
+            <h2><span class="icon">🖼️</span> TEMA 5: Inserción de Imágenes</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Trabajar con imágenes en Word</h3>
+                    <p>Las imágenes enriquecen los documentos al ilustrar conceptos, mostrar evidencias visuales o simplemente hacer el documento más atractivo. Word permite insertar imágenes desde diferentes fuentes:</p>
+                    <ul>
+                        <li><strong>Desde el equipo:</strong> Archivos guardados en tu computadora</li>
+                        <li><strong>En línea:</strong> Banco de imágenes de stock o búsqueda web</li>
+                        <li><strong>Capturas de pantalla:</strong> Imágenes de otras ventanas o pantallas</li>
+                    </ul>
+                    <p>Una vez insertada, una imagen puede ser <strong>redimensionada, recortada, rotada</strong> y se le pueden aplicar <strong>efectos visuales</strong> como correcciones de color, filtros artísticos, marcos y sombras.</p>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 5</h3>
+
+                    <h4>Insertar imágenes desde el equipo</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → Imágenes → Este dispositivo...</li>
+                        <li>Se abre el explorador de archivos</li>
+                        <li>Navega hasta la carpeta de la imagen</li>
+                        <li>Selecciona la imagen (puedes seleccionar varias con Ctrl)</li>
+                        <li>Haz clic en INSERTAR</li>
+                    </ol>
+
+                    <h4>Insertar imágenes en línea</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → Imágenes → Imágenes de archivo / Imágenes de stock</li>
+                        <li>Se abre panel de búsqueda</li>
+                        <li>Escribe palabras clave</li>
+                        <li>Filtra por categoría, tamaño, licencia</li>
+                        <li>Selecciona y haz clic en INSERTAR</li>
+                    </ol>
+
+                    <h4>Ajustar tamaño y posición</h4>
+                    <ul>
+                        <li><strong>Redimensionar proporcionalmente:</strong> Arrastra desde las ESQUINAS manteniendo Shift</li>
+                        <li><strong>Redimensionar libremente:</strong> Arrastra desde los LADOS (puede deformar)</li>
+                        <li><strong>Tamaño exacto:</strong> FORMATO DE IMAGEN → grupo "Tamaño" → valores exactos</li>
+                        <li><strong>Texto alrededor:</strong> Organizar → "Texto alrededor"</li>
+                    </ul>
+
+                    <h4>Opciones de texto alrededor de imagen</h4>
+                    <ul>
+                        <li><strong>En línea con el texto:</strong> La imagen se comporta como un carácter</li>
+                        <li><strong>Cuadrado:</strong> El texto rodea la imagen en forma rectangular</li>
+                        <li><strong>Estrecho:</strong> El texto rodea los contornos de la imagen</li>
+                        <li><strong>Superior e inferior:</strong> Texto arriba y abajo, no a los lados</li>
+                        <li><strong>Detrás del texto:</strong> La imagen queda como fondo</li>
+                        <li><strong>Delante del texto:</strong> La imagen cubre el texto</li>
+                    </ul>
+
+                    <h4>Recortar una imagen</h4>
+                    <ol>
+                        <li>Selecciona la imagen</li>
+                        <li>FORMATO DE IMAGEN → Recortar (o clic derecho → Recortar)</li>
+                        <li>Aparecen mangos negros en bordes y esquinas</li>
+                        <li>Arrastra los mangos para ajustar área visible</li>
+                        <li>La parte oscurecida será eliminada</li>
+                        <li>Presiona ENTER o haz clic fuera para aplicar</li>
+                    </ol>
+
+                    <h4>Efectos y estilos a imágenes</h4>
+                    <ul>
+                        <li><strong>Correcciones:</strong> Brillo, contraste, nitidez</li>
+                        <li><strong>Color:</strong> Saturación, tono, escala de grises, sepia</li>
+                        <li><strong>Efectos artísticos:</strong> Lápiz, acuarela, difuminado</li>
+                        <li><strong>Transparencia:</strong> Ajusta opacidad</li>
+                        <li><strong>Estilos de imagen:</strong> Marcos, sombras, reflexiones, biselados, 3D</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 5</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Inserta <strong>3 imágenes</strong> y ajusta su tamaño proporcionalmente</li>
+                        <li>Cambia el <strong>texto alrededor</strong> de una imagen a "Cuadrado" y luego a "Estrecho"</li>
+                        <li><strong>Recorta</strong> una imagen para eliminar partes innecesarias</li>
+                        <li>Aplica <strong>efectos artísticos</strong> a una imagen (lápiz, acuarela, etc.)</li>
+                        <li>Aplica <strong>estilos de imagen</strong> con marco y sombra</li>
+                        <li>Prueba la <strong>transparencia</strong> al 50% y observa el efecto</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 5</h3>
+                    <p>Panel de efectos de imagen en Word:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/6__Insertar_y_editar_im_genes_en_Wor.png" alt="Editar imágenes en Word">
+                    <p class="img-caption">Opciones de formato de imagen: correcciones, color, efectos artísticos</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 5</h3>
+                    <p><strong>Redimensionar imágenes:</strong> Siempre usa las <strong>esquinas</strong> para mantener las proporciones originales. Si usas los lados, la imagen se deformará y perderá calidad visual.</p>
+                    <p><strong>Calidad de imagen:</strong> No hagas una imagen mucho más grande de su tamaño original, ya que se pixelará. Es mejor insertar imágenes de alta resolución y reducirlas si es necesario.</p>
+                </div>
+            </div>
+
+            <h2><span class="icon">🔷</span> TEMA 6: Inserción de Formas y Agrupación</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Formas y agrupación de objetos</h3>
+                    <p>Las <strong>formas</strong> son figuras geométricas predefinidas que puedes insertar y personalizar. Sirven para crear diagramas, resaltar información, o construir organigramas y diagramas de flujo.</p>
+                    <p><strong>Categorías de formas:</strong></p>
+                    <ul>
+                        <li><strong>Líneas:</strong> Rectas, curvas, conectores con flechas</li>
+                        <li><strong>Rectángulos:</strong> Cuadrados, rectángulos con esquinas redondeadas</li>
+                        <li><strong>Formas básicas:</strong> Óvalos, triángulos, hexágonos, estrellas</li>
+                        <li><strong>Flechas de bloque:</strong> Direccionales de diversos estilos</li>
+                        <li><strong>Diagramas de flujo:</strong> Símbolos estándar para flujogramas</li>
+                        <li><strong>Llamadas:</strong> Bocadillos de diálogo y pensamiento</li>
+                        <li><strong>Estrellas y pancartas:</strong> Formas decorativas</li>
+                    </ul>
+                    <p><strong>Agrupación:</strong> Permite unir varios objetos (imágenes, formas, textos) para que se comporten como un solo objeto al mover, redimensionar o rotar.</p>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 6</h3>
+
+                    <h4>Insertar formas</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → Formas</li>
+                        <li>Se despliega galería organizada en categorías</li>
+                        <li>Haz clic en la forma deseada</li>
+                        <li>En el documento, haz clic y ARRASTRA para dibujar</li>
+                        <li>Para círculo o cuadrado perfecto: mantén Shift mientras arrastras</li>
+                    </ol>
+
+                    <h4>Modificar formas</h4>
+                    <ol>
+                        <li>Haz clic en la forma para seleccionarla</li>
+                        <li>Aparece la pestaña FORMATO DE FORMA</li>
+                        <li>En "Estilos de forma":
+                            <ul>
+                                <li><strong>RELLENO:</strong> Color sólido, degradado, imagen, textura, patrón</li>
+                                <li><strong>CONTORNO:</strong> Color, grosor y tipo de línea del borde</li>
+                                <li><strong>EFECTOS:</strong> Sombra, reflexión, brillo, biselado, 3D</li>
+                            </ul>
+                        </li>
+                        <li>Cambiar forma manteniendo contenido: FORMATO → Editar forma → Cambiar forma</li>
+                        <li>Agregar texto: clic derecho → Agregar texto</li>
+                        <li>Cambiar orden: FORMATO → Organizar → Traer al frente / Enviar atrás</li>
+                    </ol>
+
+                    <h4>Agrupar objetos</h4>
+                    <ol>
+                        <li>Haz clic en el primer objeto</li>
+                        <li>Mantén Ctrl y haz clic en los demás objetos</li>
+                        <li>Todos mostrarán manejadores</li>
+                        <li>FORMATO → Organizar → Agrupar → Agrupar</li>
+                        <li>O: clic derecho → Agrupar → Agrupar</li>
+                    </ol>
+                    <p><em>Ahora se mueven, redimensionan y rotan como una sola unidad</em></p>
+
+                    <h4>Desagrupar</h4>
+                    <ol>
+                        <li>Selecciona el grupo</li>
+                        <li>Organizar → Agrupar → Desagrupar</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 6</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Inserta <strong>5 formas diferentes</strong> y aplícale relleno de color y contorno</li>
+                        <li>Agrega <strong>texto dentro de una forma</strong> (clic derecho → Agregar texto)</li>
+                        <li>Crea un <strong>círculo perfecto</strong> y un <strong>cuadrado perfecto</strong> usando Shift</li>
+                        <li><strong>Agrupa 3 objetos</strong> (imagen + 2 formas) y muévelos juntos</li>
+                        <li>Crea un <strong>diagrama de flujo simple</strong> usando formas y conectores</li>
+                        <li>Prueba los <strong>efectos de forma</strong>: sombra, reflexión, biselado 3D</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 6</h3>
+                    <p><strong>Conectores inteligentes:</strong> En INSERTAR → Formas → Líneas, usa los "Conectores" en lugar de líneas normales. Los conectores se <strong>ajustan automáticamente</strong> cuando mueves las formas, manteniendo la conexión visual. Son ideales para diagramas de flujo y organigramas.</p>
+                    <p><strong>Alinear objetos:</strong> Selecciona múltiples objetos y usa FORMATO → Organizar → Alinear para alinearlos perfectamente (izquierda, centro, derecha, arriba, medio, abajo). Esto da un aspecto mucho más profesional.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRÁCTICOS - Día 3</h3>
+                    <ul class="checklist">
+                        <li>Crea un organigrama escolar usando formas y conectores</li>
+                        <li>Inserta una imagen de tu escuela y aplícale un marco con sombra</li>
+                        <li>Crea un diagrama de proceso con 4 pasos usando formas y flechas</li>
+                        <li>Agrupa todo el diagrama y prueba a moverlo como un solo objeto</li>
+                        <li>Diseña un cartel informativo combinando imágenes, formas y texto</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- DÍA 4: JUEVES 21/05 - TEMAS 7 Y 8 -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <section class="day-section" id="jueves21">
+            <div class="day-header">
+                <h2>📕 Día 4 - Jueves 21/05/2026</h2>
+                <div class="day-theme">Tema 7: Manejo de Gráficos | Tema 8: Manejo de SmartArt</div>
+                <div class="day-objective">
+                    <strong>Objetivos del día:</strong> Insertar gráficos de datos, editar sus datos y personalizar elementos. Crear diagramas SmartArt profesionales y convertir texto a SmartArt.
+                </div>
+                <div class="day-date">Semana del 18 al 22 de Mayo de 2026</div>
+            </div>
+
+            <h2><span class="icon">📈</span> TEMA 7: Manejo de Gráficos</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Gráficos en Word</h3>
+                    <p>Los <strong>gráficos</strong> son representaciones visuales de datos numéricos que facilitan la comprensión de tendencias, comparaciones y proporciones. Word integra gráficos de Excel directamente en el documento.</p>
+                    <p><strong>Tipos de gráficos y cuándo usarlos:</strong></p>
+                    <ul>
+                        <li><strong>Columna:</strong> Comparar valores entre categorías (calificaciones por materia)</li>
+                        <li><strong>Línea:</strong> Mostrar tendencias a lo largo del tiempo (evolución de notas)</li>
+                        <li><strong>Circular (Pastel):</strong> Proporciones de un total (distribución de tiempo de estudio)</li>
+                        <li><strong>Barra:</strong> Comparar valores con nombres largos (ranking de estudiantes)</li>
+                        <li><strong>Área:</strong> Enfatizar magnitud del cambio (crecimiento de inscripciones)</li>
+                        <li><strong>Dispersión (XY):</strong> Relación entre dos variables (horas de estudio vs calificación)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 7</h3>
+
+                    <h4>Insertar gráficos</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → Gráfico</li>
+                        <li>Se abre cuadro de diálogo con tipos de gráficos</li>
+                        <li>Selecciona el TIPO en el panel izquierdo</li>
+                        <li>Selecciona el SUBTIPO en el panel derecho</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Editar datos del gráfico</h4>
+                    <ol>
+                        <li>Al insertar, se abre automáticamente hoja de Excel con datos de ejemplo</li>
+                        <li>Modifica los datos en las celdas:
+                            <ul>
+                                <li>Cambiar nombres de categorías</li>
+                                <li>Cambiar valores numéricos</li>
+                            </ul>
+                        </li>
+                        <li>Agrega más filas o columnas arrastrando el rango</li>
+                        <li>Cierra la hoja de Excel</li>
+                        <li>El gráfico se actualiza automáticamente</li>
+                    </ol>
+                    <p><strong>Para editar posteriormente:</strong> Clic derecho en gráfico → Editar datos... o DISEÑO DE GRÁFICO → Datos → Editar datos</p>
+
+                    <h4>Cambiar tipo de gráfico</h4>
+                    <ol>
+                        <li>Haz clic en el gráfico</li>
+                        <li>DISEÑO DE GRÁFICO → Cambiar tipo de gráfico</li>
+                        <li>Selecciona nuevo tipo y subtipo</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Personalizar elementos del gráfico</h4>
+                    <ul>
+                        <li><strong>Título del gráfico:</strong> Encima, centrado o superpuesto</li>
+                        <li><strong>Ejes y títulos de ejes:</strong> Mostrar/ocultar con etiquetas</li>
+                        <li><strong>Leyenda:</strong> Posición: derecha, izquierda, arriba, abajo, ninguna</li>
+                        <li><strong>Etiquetas de datos:</strong> Valores numéricos sobre cada barra/punto</li>
+                        <li><strong>Líneas de tendencia:</strong> Regresión lineal, exponencial</li>
+                        <li><strong>Tabla de datos:</strong> Muestra datos debajo del gráfico</li>
+                    </ul>
+                    <p><strong>Cómo agregar:</strong> DISEÑO DE GRÁFICO → Agregar elemento de gráfico → selecciona elemento y posición</p>
+
+                    <h4>Aplicar estilos de gráfico</h4>
+                    <ol>
+                        <li>Selecciona el gráfico</li>
+                        <li>DISEÑO DE GRÁFICO → Estilos de gráfico</li>
+                        <li>Pasa el mouse para ver vista previa</li>
+                        <li>Haz clic en el estilo deseado</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 7</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea un <strong>gráfico de columnas</strong> con calificaciones de 5 materias</li>
+                        <li>Cambia el gráfico a <strong>tipo línea</strong> y observa la diferencia</li>
+                        <li>Agrega <strong>etiquetas de datos</strong> y un <strong>título</strong></li>
+                        <li>Aplica un <strong>estilo de gráfico</strong> profesional</li>
+                        <li>Crea un <strong>gráfico circular</strong> mostrando distribución de tiempo</li>
+                        <li>Prueba un <strong>gráfico de barras</strong> con nombres largos</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 7</h3>
+                    <p>Ejemplo de gráfico insertado en Word:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/4_Insertar_un_gr_fico_en_Word_desde.png" alt="Gráfico en Word">
+                    <p class="img-caption">Gráfico de columnas insertado en un documento Word con datos de Excel</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 7</h3>
+                    <p><strong>Elige el gráfico correcto:</strong> No todos los gráficos sirven para todo tipo de datos. Usa columnas para comparar, líneas para tendencias, circulares para proporciones. Un gráfico inadecuado puede confundir más que ayudar.</p>
+                    <p><strong>Datos claros:</strong> Asegúrate de que los datos en Excel estén bien organizados antes de cerrar la hoja. Etiqueta claramente las filas y columnas para que el gráfico sea comprensible.</p>
+                </div>
+            </div>
+
+            <h2><span class="icon">🧩</span> TEMA 8: Manejo de SmartArt</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 SmartArt en Word</h3>
+                    <p><strong>SmartArt</strong> son diagramas inteligentes que transforman información textual en representaciones visuales atractivas. Word los formatea automáticamente con colores, sombras y diseños profesionales.</p>
+                    <p><strong>Categorías de SmartArt:</strong></p>
+                    <ul>
+                        <li><strong>LISTA:</strong> Elementos relacionados sin secuencia específica</li>
+                        <li><strong>PROCESO:</strong> Pasos o fases con orden secuencial</li>
+                        <li><strong>CICLO:</strong> Proceso continuo o repetitivo</li>
+                        <li><strong>JERARQUÍA:</strong> Estructuras organizacionales, organigramas</li>
+                        <li><strong>RELACIÓN:</strong> Conexiones y comparaciones entre elementos</li>
+                        <li><strong>MATRIZ:</strong> Relación de partes con un todo central</li>
+                        <li><strong>PIRÁMIDE:</strong> Proporciones o jerarquías basadas en fundamentos</li>
+                        <li><strong>IMAGEN:</strong> Combinación de imágenes con texto organizado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 8</h3>
+
+                    <h4>Insertar SmartArt</h4>
+                    <ol>
+                        <li>Ve a INSERTAR → SmartArt</li>
+                        <li>Se abre cuadro de diálogo de gráficos SmartArt</li>
+                        <li>Selecciona categoría en panel izquierdo</li>
+                        <li>Selecciona diseño específico en panel central</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Editar texto en SmartArt</h4>
+                    <ol>
+                        <li>Al insertar, aparece PANEL DE TEXTO a la izquierda</li>
+                        <li>Si no aparece: haz clic en flecha del borde izquierdo</li>
+                        <li>Escribe o pega texto en cada nivel de viñeta</li>
+                        <li><strong>TAB:</strong> Crea subnivel (rama secundaria)</li>
+                        <li><strong>SHIFT + TAB:</strong> Sube de nivel (elemento padre)</li>
+                        <li><strong>ENTER:</strong> Agrega nuevo elemento al mismo nivel</li>
+                    </ol>
+
+                    <h4>Agregar y eliminar formas</h4>
+                    <ol>
+                        <li>Haz clic en una forma existente</li>
+                        <li>DISEÑO DE SMARTART → Agregar forma</li>
+                        <li>Opciones:
+                            <ul>
+                                <li><strong>Agregar forma después:</strong> Mismo nivel, después del seleccionado</li>
+                                <li><strong>Agregar forma antes:</strong> Mismo nivel, antes del seleccionado</li>
+                                <li><strong>Agregar forma arriba:</strong> Elemento superior (padre)</li>
+                                <li><strong>Agregar forma abajo:</strong> Elemento inferior (hijo)</li>
+                            </ul>
+                        </li>
+                        <li>Para eliminar: selecciona forma y presiona SUPR o DELETE</li>
+                    </ol>
+
+                    <h4>Cambiar colores y estilo</h4>
+                    <ol>
+                        <li>Selecciona el SmartArt</li>
+                        <li>DISEÑO DE SMARTART → Cambiar colores</li>
+                        <li>Elige paleta: Colorido, Monocromático, Escala de grises</li>
+                        <li>DISEÑO DE SMARTART → Estilos de SmartArt</li>
+                        <li>Elige entre 2D, 3D, con bordes, con sombras</li>
+                    </ol>
+
+                    <h4>Convertir texto a SmartArt</h4>
+                    <ol>
+                        <li>Selecciona una lista con viñetas</li>
+                        <li>INICIO → Convertir a SmartArt (icono en grupo Párrafo)</li>
+                        <li>Se muestran diseños sugeridos</li>
+                        <li>Haz clic en un diseño para aplicar</li>
+                        <li>O selecciona "Más diseños de SmartArt..."</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 8</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Inserta un <strong>SmartArt de proceso</strong> con 5 pasos</li>
+                        <li>Agrega <strong>2 formas adicionales</strong> usando "Agregar forma abajo"</li>
+                        <li>Cambia los <strong>colores</strong> a paleta monocromática</li>
+                        <li>Convierte una <strong>lista con viñetas</strong> existente a SmartArt</li>
+                        <li>Crea un <strong>SmartArt de jerarquía</strong> (organigrama) con 3 niveles</li>
+                        <li>Prueba un <strong>SmartArt de ciclo</strong> con 4 elementos</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 8</h3>
+                    <p>Cuadro de diálogo de SmartArt:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/3_Crear_un_diagrama_de_flujo_con_SmartArt.png" alt="SmartArt en Word">
+                    <p class="img-caption">Galería de SmartArt con categorías: Lista, Proceso, Ciclo, Jerarquía, etc.</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 8</h3>
+                    <p><strong>Panel de texto:</strong> Siempre usa el panel de texto para editar SmartArt en lugar de hacer clic directamente en las formas. Es más rápido, preciso y te permite usar TAB y SHIFT+TAB para controlar la jerarquía fácilmente.</p>
+                    <p><strong>Convertir texto existente:</strong> Si ya tienes una lista con viñetas en tu documento, no la borres y recrees en SmartArt. Usa "Convertir a SmartArt" para transformarla automáticamente. Ahorrarás mucho tiempo.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRÁCTICOS - Día 4</h3>
+                    <ul class="checklist">
+                        <li>Crea un gráfico de barras con las notas de 6 estudiantes</li>
+                        <li>Crea un SmartArt de proceso con los pasos para hacer una tarea</li>
+                        <li>Convierte una lista de materias escolares a SmartArt de lista</li>
+                        <li>Crea un organigrama de tu familia usando SmartArt de jerarquía</li>
+                        <li>Diseña un ciclo del agua usando SmartArt de ciclo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- DÍA 5: VIERNES 22/05 - TEMA 9 (COMPLETO) -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <section class="day-section" id="viernes22">
+            <div class="day-header">
+                <h2>📓 Día 5 - Viernes 22/05/2026</h2>
+                <div class="day-theme">Tema 9: Uso de Estilos, Referencias, Tabla de Contenido e Índices</div>
+                <div class="day-objective">
+                    <strong>Objetivos del día:</strong> Comprender qué son los estilos y sus tipos. Crear estilos personalizados, generar tabla de contenido automática, crear índices de ilustraciones e insertar referencias cruzadas.
+                </div>
+                <div class="day-date">Semana del 18 al 22 de Mayo de 2026</div>
+            </div>
+
+            <h2><span class="icon">🎨</span> TEMA 9 (Parte 1): Uso de Estilos y Referencias</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 ¿Qué son los estilos en Word?</h3>
+                    <p>Los <strong>estilos</strong> son conjuntos predefinidos de formato (fuente, tamaño, color, espaciado, alineación) que se aplican a párrafos o caracteres. Su principal ventaja es mantener la <strong>consistencia visual</strong> en todo el documento.</p>
+                    <p><strong>¿Por qué son importantes los estilos?</strong></p>
+                    <ul>
+                        <li>Mantienen <strong>consistencia</strong> en todo el documento automáticamente</li>
+                        <li>Permiten <strong>generar automáticamente</strong> tablas de contenido</li>
+                        <li>Facilitan la creación de <strong>índices y referencias cruzadas</strong></li>
+                        <li>Ahorran tiempo: cambia el formato de todo el documento modificando un solo estilo</li>
+                        <li>Hacen el documento más <strong>accesible</strong> para lectores con discapacidad visual</li>
+                    </ul>
+                    <p><strong>Tipos de estilos:</strong></p>
+                    <ul>
+                        <li><strong>Estilos de párrafo:</strong> Afectan todo el párrafo (Título 1, Título 2, Normal)</li>
+                        <li><strong>Estilos de carácter:</strong> Afectan solo texto seleccionado (Negrita, Cursiva)</li>
+                        <li><strong>Estilos de tabla:</strong> Formatos predefinidos para tablas</li>
+                        <li><strong>Estilos de lista:</strong> Formatos para viñetas y numeración</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 9 (Parte 1)</h3>
+
+                    <h4>Estilos de párrafo</h4>
+                    <p>Se encuentran en la pestaña INICIO, grupo ESTILOS:</p>
+                    <ul>
+                        <li><strong>NORMAL:</strong> Texto estándar del documento</li>
+                        <li><strong>TÍTULO 1:</strong> Capítulo principal (nivel más alto)</li>
+                        <li><strong>TÍTULO 2:</strong> Sección dentro de un capítulo</li>
+                        <li><strong>TÍTULO 3:</strong> Subsección dentro de una sección</li>
+                        <li><strong>TÍTULO 4 al 9:</strong> Niveles de subsecciones</li>
+                    </ul>
+                    <p><strong>IMPORTANTE:</strong> Para generar tabla de contenido automática, DEBES usar Título 1, Título 2, Título 3. NO uses formato directo (negrita, tamaño grande) para simular títulos.</p>
+
+                    <h4>Aplicar estilos de párrafo</h4>
+                    <ol>
+                        <li>Coloca el cursor en el párrafo (no necesitas seleccionar todo)</li>
+                        <li>Ve a INICIO → grupo ESTILOS</li>
+                        <li>Haz clic en el estilo deseado</li>
+                        <li>Para ver más estilos: haz clic en la flecha pequeña inferior derecha</li>
+                    </ol>
+
+                    <h4>Crear estilo personalizado de párrafo</h4>
+                    <ol>
+                        <li>Formatea un párrafo exactamente como deseas (fuente, tamaño, color, alineación, interlineado)</li>
+                        <li>Selecciona el párrafo completamente formateado</li>
+                        <li>INICIO → Estilos → Más → Crear un estilo...</li>
+                        <li>Asigna un NOMBRE descriptivo</li>
+                        <li>Elige si está BASADO EN otro estilo</li>
+                        <li>Selecciona ESTILO SIGUIENTE (qué estilo se aplica al presionar Enter)</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Modificar estilo existente</h4>
+                    <ol>
+                        <li>Panel de Estilos (INICIO → Estilos → flecha pequeña)</li>
+                        <li>Clic derecho en el estilo → MODIFICAR...</li>
+                        <li>Cambia fuente, tamaño, alineación, interlineado, espaciado, sangría</li>
+                        <li>En FORMATO: opciones avanzadas (Fuente, Párrafo, Tabulaciones, Borde)</li>
+                        <li>En la parte inferior: selecciona si afecta solo este documento o nuevos documentos</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Panel de estilos avanzado</h4>
+                    <ol>
+                        <li>INICIO → Estilos (flecha pequeña esquina inferior derecha)</li>
+                        <li>Se abre panel lateral derecho</li>
+                        <li>Usa filtro para mostrar: Estilos en uso, Recomendados, Todos</li>
+                        <li>Haz clic en cualquier estilo para aplicar</li>
+                        <li>Usa "Nuevo estilo" para crear estilos</li>
+                        <li>Usa "Inspector de estilos" para ver estilos aplicados</li>
+                    </ol>
+
+                    <h4>Numeración vinculada a estilos de título</h4>
+                    <ol>
+                        <li>INICIO → Numeración → Definir nueva lista con varios niveles...</li>
+                        <li>Para cada nivel haz clic en "Más >>"</li>
+                        <li>En "Vincular nivel al estilo":
+                            <ul>
+                                <li>Nivel 1 → Título 1</li>
+                                <li>Nivel 2 → Título 2</li>
+                                <li>Nivel 3 → Título 3</li>
+                            </ul>
+                        </li>
+                        <li>Configura formato de numeración (1, 1.1, 1.1.1)</li>
+                        <li>Ajusta alineación, sangría y espaciado</li>
+                        <li>Haz clic en ACEPTAR</li>
+                        <li>Al aplicar Título 1, 2 o 3, la numeración se añade automáticamente</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 9 (Parte 1)</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea un documento con <strong>3 párrafos</strong> y aplícale Título 1, Título 2 y Título 3</li>
+                        <li>Abre el <strong>panel de estilos avanzado</strong> y explora todos los estilos</li>
+                        <li>Crea un <strong>estilo personalizado</strong> llamado "Mi Estilo" con Arial, 14pt, azul, negrita</li>
+                        <li><strong>Modifica el estilo "Normal"</strong> para usar interlineado 1.5</li>
+                        <li>Configura <strong>numeración vinculada</strong> a Título 1, 2 y 3 con formato 1, 1.1, 1.1.1</li>
+                        <li>Aplica los estilos y verifica que la numeración aparezca automáticamente</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 9 (Parte 1)</h3>
+                    <p>Panel de estilos en Word:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/10_Mostrar_estilos_WordExperto.png" alt="Panel de estilos Word">
+                    <p class="img-caption">Panel de estilos mostrando Título 1, Título 2, Normal y otros estilos disponibles</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 9 (Parte 1)</h3>
+                    <p><strong>Nunca uses formato directo para títulos:</strong> Si haces un texto grande y negrita manualmente, Word NO lo reconocerá como título para la tabla de contenido. Siempre usa los estilos Título 1, Título 2, etc. Es la única forma de que Word entienda la estructura de tu documento.</p>
+                    <p><strong>Modificar estilo Normal:</strong> Si cambias el estilo Normal (interlineado, fuente), TODOS los párrafos con estilo Normal se actualizarán automáticamente. Es mucho más eficiente que cambiar cada párrafo individualmente.</p>
+                </div>
+            </div>
+
+            <h2><span class="icon">🔤</span> TEMA 9 (Parte 2): Estilos de Texto, Temas y Tabla de Contenido</h2>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Estilos de párrafo vs. Estilos de carácter</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Estilo de párrafo</th>
+                                <th>Estilo de carácter</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Qué afecta</strong></td>
+                                <td>Todo el párrafo completo</td>
+                                <td>Solo el texto seleccionado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Atributos</strong></td>
+                                <td>Alineación, interlineado, sangría, espaciado</td>
+                                <td>Fuente, tamaño, color, negrita, subíndice</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cantidad por párrafo</strong></td>
+                                <td>UNO solo por párrafo</td>
+                                <td>MÚLTIPLES dentro de un párrafo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ejemplos</strong></td>
+                                <td>Título 1, Normal, Encabezado</td>
+                                <td>Negrita, Cursiva, Referencia</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 9 (Parte 2)</h3>
+
+                    <h4>Formato directo (sin usar estilos)</h4>
+                    <p>Opciones en INICIO, grupo FUENTE:</p>
+                    <ul>
+                        <li><strong>Fuente:</strong> Tipo de letra (Calibri, Arial, Times New Roman)</li>
+                        <li><strong>Tamaño:</strong> Puntos (10, 11, 12, 14, 16, 18)</li>
+                        <li><strong>Negrita:</strong> Ctrl + B</li>
+                        <li><strong>Cursiva:</strong> Ctrl + I</li>
+                        <li><strong>Subrayado:</strong> Ctrl + U</li>
+                        <li><strong>Tachado:</strong> Texto con línea horizontal</li>
+                        <li><strong>Subíndice:</strong> Ctrl + = (texto pequeño abajo)</li>
+                        <li><strong>Superíndice:</strong> Ctrl + Shift + = (texto pequeño arriba)</li>
+                        <li><strong>Color de fuente:</strong> Color del texto</li>
+                        <li><strong>Resaltado:</strong> Como marcador fluorescente</li>
+                        <li><strong>Mayúsculas/minúsculas:</strong> Cambia entre formatos</li>
+                    </ul>
+
+                    <h4>Crear estilo de carácter personalizado</h4>
+                    <ol>
+                        <li>Selecciona texto con el formato deseado</li>
+                        <li>INICIO → Estilos → Más → Crear un estilo...</li>
+                        <li>Asigna un NOMBRE</li>
+                        <li>En "Tipo de estilo" cambia de "Párrafo" a "Carácter"</li>
+                        <li>En MODIFICAR ajusta: Fuente, tamaño, negrita, cursiva, color, subrayado, efectos</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+                    <p><em>Uso: Resaltar palabras clave, nombres propios, términos técnicos de forma consistente</em></p>
+
+                    <h4>Usar temas para consistencia global</h4>
+                    <ol>
+                        <li>Ve a pestaña DISEÑO</li>
+                        <li>En grupo TEMAS, haz clic en flecha desplegable</li>
+                        <li>Selecciona un tema predefinido (Office, Facet, Ion, Organic, etc.)</li>
+                        <li>Al aplicar un tema cambia automáticamente:
+                            <ul>
+                                <li><strong>FUENTES DEL TÍTULO:</strong> Usada en Título 1, Título 2, etc.</li>
+                                <li><strong>FUENTES DEL CUERPO:</strong> Usada en texto Normal</li>
+                                <li><strong>COLORES DEL TEMA:</strong> Paleta coordinada</li>
+                                <li><strong>EFECTOS:</strong> Visuales para formas y gráficos</li>
+                            </ul>
+                        </li>
+                        <li>Para personalizar: DISEÑO → Colores → Personalizar colores... / Fuentes → Personalizar fuentes...</li>
+                    </ol>
+
+                    <h4>Configurar fuentes por defecto</h4>
+                    <ol>
+                        <li>INICIO → Estilos (flecha pequeña para panel)</li>
+                        <li>Clic derecho en "Normal" → MODIFICAR...</li>
+                        <li>Cambia fuente, tamaño y atributos del texto base</li>
+                        <li>En la parte inferior: selecciona "Nuevos documentos basados en esta plantilla"</li>
+                        <li>Haz clic en ACEPTAR</li>
+                        <li>Todos los nuevos documentos usarán esta configuración</li>
+                    </ol>
+
+                    <h4>Tabla de contenido automática - REQUISITOS</h4>
+                    <ul>
+                        <li>✅ Cada CAPÍTULO principal → estilo <strong>TÍTULO 1</strong></li>
+                        <li>✅ Cada SECCIÓN → estilo <strong>TÍTULO 2</strong></li>
+                        <li>✅ Cada SUBSECCIÓN → estilo <strong>TÍTULO 3</strong></li>
+                        <li>❌ NO uses formato directo para simular títulos</li>
+                    </ul>
+
+                    <h4>Insertar tabla de contenido</h4>
+                    <ol>
+                        <li>Coloca cursor al inicio del documento</li>
+                        <li>Ve a REFERENCIAS → TABLA DE CONTENIDO</li>
+                        <li>Elige estilo: AUTOMÁTICA 1, AUTOMÁTICA 2, o MANUAL</li>
+                        <li>Para personalizar: "Insertar tabla de contenido..."
+                            <ul>
+                                <li>"Mostrar niveles": 1 a 9 (recomendado 3)</li>
+                                <li>"Mostrar números de página": Sí</li>
+                                <li>"Alinear números a la derecha": Sí</li>
+                                <li>"Formato": Clásico, Moderno, Formal, etc.</li>
+                            </ul>
+                        </li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Actualizar tabla de contenido</h4>
+                    <ol>
+                        <li>Haz CLIC DENTRO de la tabla de contenido</li>
+                        <li>REFERENCIAS → Actualizar tabla</li>
+                        <li>O: clic en mensaje "Haga clic aquí para actualizar"</li>
+                        <li>Opciones:
+                            <ul>
+                                <li><strong>SOLO NÚMEROS DE PÁGINA:</strong> Si solo moviste contenido</li>
+                                <li><strong>TABLA COMPLETA:</strong> Si agregaste/eliminaste capítulos</li>
+                            </ul>
+                        </li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Crear índice de ilustraciones</h4>
+                    <p><strong>Paso 1: Agregar leyendas</strong></p>
+                    <ol>
+                        <li>Selecciona imagen o tabla</li>
+                        <li>REFERENCIAS → Insertar leyenda...</li>
+                        <li>En "Etiqueta" elige: Figura, Tabla, Ecuación</li>
+                        <li>Escribe texto descriptivo</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+                    <p><strong>Paso 2: Generar índice</strong></p>
+                    <ol>
+                        <li>Coloca cursor donde deseas el índice</li>
+                        <li>REFERENCIAS → Insertar índice de ilustraciones</li>
+                        <li>Configura formato, niveles, números de página</li>
+                        <li>Haz clic en ACEPTAR</li>
+                    </ol>
+
+                    <h4>Insertar referencias cruzadas</h4>
+                    <ol>
+                        <li>REFERENCIAS → Referencia cruzada</li>
+                        <li>En "Tipo de referencia": Encabezado, Figura, Tabla, Ecuación</li>
+                        <li>Selecciona elemento específico</li>
+                        <li>En "Insertar referencia a":
+                            <ul>
+                                <li><strong>Número de página:</strong> Solo el número</li>
+                                <li><strong>Número de elemento:</strong> Ej: Figura 1</li>
+                                <li><strong>Texto del párrafo:</strong> Texto completo</li>
+                            </ul>
+                        </li>
+                        <li>Marca "Insertar como hipervínculo"</li>
+                        <li>Haz clic en INSERTAR</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 9 (Parte 2)</h3>
+                    <p><strong>Ejercicios prácticos:</strong></p>
+                    <ol>
+                        <li>Crea un párrafo y aplica <strong>formato directo</strong>: negrita, cursiva, subrayado, color rojo</li>
+                        <li>Crea un <strong>estilo de carácter</strong> llamado "Palabra Clave" con fuente verde y negrita</li>
+                        <li>Aplica tu estilo de carácter a <strong>5 palabras diferentes</strong></li>
+                        <li>Prueba <strong>3 temas diferentes</strong> y observa los cambios</li>
+                        <li>Personaliza un <strong>tema con tus colores favoritos</strong></li>
+                        <li>Configura <strong>Arial 12pt</strong> como predeterminada para nuevos documentos</li>
+                        <li>Crea un documento con <strong>3 capítulos</strong> y genera <strong>tabla de contenido</strong></li>
+                        <li>Agrega <strong>leyendas</strong> a 3 imágenes y genera <strong>índice de ilustraciones</strong></li>
+                        <li>Inserta <strong>referencias cruzadas</strong> entre secciones</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="image-area">
+                <div class="area-content">
+                    <h3>🖼️ IMÁGENES ILUSTRATIVAS - Tema 9 (Parte 2)</h3>
+                    <p>Insertar tabla de contenido:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/1_Insertar_una_tabla_de_contenido_Soporte.png" alt="Tabla de contenido Word">
+                    <p class="img-caption">Galería de tablas de contenido predefinidas en Word</p>
+
+                    <p style="margin-top: 20px;">Referencia cruzada:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/8_Crear_una_referencia_cruzada_Soporte.png" alt="Referencia cruzada">
+                    <p class="img-caption">Cuadro de diálogo de referencias cruzadas con diferentes tipos</p>
+
+                    <p style="margin-top: 20px;">Panel de referencias:</p>
+                    <img class="illustration-img" src="/mnt/agents/output/images/2_Insertar_o_crear_f_cilmente_referencias.png" alt="Panel referencias">
+                    <p class="img-caption">Pestaña Referencias con opciones de leyendas y referencias</p>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 9 (Parte 2)</h3>
+                    <p><strong>Formato directo vs. Estilos:</strong> El formato directo solo afecta el texto seleccionado. Si cambias de opinión, debes buscar y cambiar cada ocurrencia. Los estilos permiten cambiar todo el documento modificando una sola definición.</p>
+                    <p><strong>Actualizar todos los campos:</strong> Para actualizar TODAS las referencias, números de página y tabla de contenido, selecciona todo (Ctrl+A) y presiona F9. Luego selecciona "Actualizar campos en todo el documento".</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRÁCTICOS - Día 5 (Evaluación Integral)</h3>
+                    <ul class="checklist">
+                        <li>Crea un documento completo con portada, tabla de contenido, 3 capítulos con estilos</li>
+                        <li>Incluye una tabla profesional con estilo personalizado, bordes y sombreado</li>
+                        <li>Inserta 2 imágenes con efectos y texto alrededor</li>
+                        <li>Crea 3 formas agrupadas formando un diagrama</li>
+                        <li>Inserta un gráfico de datos con título y leyenda</li>
+                        <li>Crea un SmartArt de proceso con 5 pasos</li>
+                        <li>Agrega leyendas a imágenes y tablas</li>
+                        <li>Genera índice de ilustraciones</li>
+                        <li>Inserta referencias cruzadas entre capítulos</li>
+                        <li>Aplica tema profesional y estilos de carácter personalizados</li>
+                        <li>Guarda como "Proyecto_Final_Word.docx" y también como PDF</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="homework-box">
+                <h4>🏠 Tarea Final del Curso:</h4>
+                <p>Revisa tu <strong>documento de evaluación</strong> y asegúrate de que cumpla con todos los requisitos. Practica la <strong>actualización de la tabla de contenido</strong> después de hacer cambios. Experimenta con <strong>diferentes temas y estilos</strong> hasta encontrar el que más te guste. ¡La práctica constante es la clave para dominar Microsoft Word!</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>📚 Guía Completa de Microsoft Word - 9 Contenidos Fundamentales</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Tablas, Objetos, Estilos y Referencias</p>
+            <p style="margin-top: 5px; opacity: 0.8;">Semana del 18 al 22 de Mayo de 2026</p>
+            <div class="teacher-info">
+                <p style="font-size: 1.1em; font-weight: bold;">Material Educativo</p>
+                <p style="font-size: 1.2em; margin-top: 5px;">Escuela Nacional de Ciencias Comerciales Sololá</p>
+                <p style="font-size: 0.9em; opacity: 0.8; margin-top: 5px;">Formando líderes para el desarrollo de Guatemala</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
